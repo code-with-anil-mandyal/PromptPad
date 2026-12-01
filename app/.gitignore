@@ -1,0 +1,39 @@
+
+# Android Studio
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local configuration and secrets
+local.properties
+secrets.properties
+.env
+.env.*
+
+# Firebase
+**/google-services.json
+
+# API keys and credentials
+**/*secret*
+**/*credentials*
+**/*apikey*
+
+# Android signing files
+*.jks
+*.keystore
+key.properties
+
+# Android build artifacts
+.externalNativeBuild/
+.cxx/
+captures/
+
+# OS files
+.DS_Store
+
+# Logs
+*.log
