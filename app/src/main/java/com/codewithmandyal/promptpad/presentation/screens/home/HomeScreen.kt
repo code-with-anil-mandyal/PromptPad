@@ -47,7 +47,8 @@ import com.codewithmandyal.promptpad.ui.theme.Background
 @Preview
 @Composable
 fun HomeScreen(
-    openTextGeneration: () -> Unit
+    openTextGeneration: () -> Unit,
+    openChat: () -> Unit
 ) {
 
     Column(
@@ -120,6 +121,7 @@ fun HomeScreen(
                                 when(it.id){
                                     1 ->{
 
+                                        openChat()
                                     }
                                     2 ->{
                                         openTextGeneration()

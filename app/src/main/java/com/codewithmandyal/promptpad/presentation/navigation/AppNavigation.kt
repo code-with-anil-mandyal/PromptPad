@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.codewithmandyal.promptpad.presentation.screens.chat.ChatScreen
 import com.codewithmandyal.promptpad.presentation.screens.home.HomeScreen
 import com.codewithmandyal.promptpad.presentation.screens.splash.SplashScreen
 import com.codewithmandyal.promptpad.presentation.screens.textGeneration.TextGenerationScreen
@@ -36,8 +37,11 @@ fun AppNavigation(modifier: Modifier) {
         composable(ScreenRoutes.Home.route){
             HomeScreen(
                 openTextGeneration = {
-
-                navController.navigate(ScreenRoutes.TextGen.route)}
+                    navController.navigate(ScreenRoutes.TextGen.route)
+                },
+                openChat = {
+                    navController.navigate(ScreenRoutes.Chat.route)
+                }
 
             )
         }
@@ -46,6 +50,15 @@ fun AppNavigation(modifier: Modifier) {
             TextGenerationScreen(
                 onBackPress = {
                     navController.popBackStack()
+                }
+            )
+        }
+
+        composable(ScreenRoutes.Chat.route){
+            ChatScreen(
+                onBackPress = {
+                    navController.popBackStack()
+
                 }
             )
         }

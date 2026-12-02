@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -43,7 +44,8 @@ fun Header(
     title : String,
     subTitle : String,
     leftIcon : Int,
-    onLeftClick: () -> Unit
+    onLeftClick: () -> Unit,
+    isChat: Boolean = false
 ) {
 
     Row(
@@ -107,13 +109,49 @@ fun Header(
         }
 
 
+        if(!isChat){
 
-        Icon(
-            imageVector = Icons.Outlined.Settings,
-            contentDescription = "Settings",
-            modifier = Modifier.size(24.dp),
-            tint = Color.Unspecified
-        )
+            Icon(
+                imageVector = Icons.Outlined.Settings,
+                contentDescription = "Settings",
+                modifier = Modifier.size(24.dp),
+                tint = Color.Unspecified
+            )
+
+        }
+
+        if(isChat){
+
+
+            Row(
+                modifier = Modifier
+                    .fillMaxHeight(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+
+                Icon(
+                    imageVector = Icons.Outlined.History,
+                    contentDescription = "History",
+                    modifier = Modifier.size(22.dp),
+                    tint = Color.Black
+                )
+
+                Spacer(Modifier.width(10.dp))
+
+                Icon(
+                    painter = painterResource(R.drawable.ic_new_chat),
+                    contentDescription = "New Chat",
+                    modifier = Modifier.size(30.dp),
+                    tint = Color.Unspecified
+                )
+
+                Spacer(Modifier.width(10.dp))
+            }
+
+
+        }
+
+
 
 
     }
